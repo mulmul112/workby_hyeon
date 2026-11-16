@@ -1,0 +1,26 @@
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+	/* 페이지 기본 여백 통일 */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* 제목 공통 설정 */
+:root {
+  --title-left: 30px;
+  --title-top: 40px;
+  --title-bottom: 40px;
+  --title-letter-spacing: 10px;
+}
+
+h1 {
+  box-sizing: border-box;
+  margin: var(--title-top) 0 var(--title-bottom) var(--title-left);
+  padding: 0;
+  letter-spacing: var(--title-letter-spacing);
+  text-align: left;

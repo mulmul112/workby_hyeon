@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illustration</title>
+
+  <style>
+    /* ================================= */
+    /* 기본 설정 */
+    /* ================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ================================= */
+    /* 제목 설정 */
+    /* ================================= */
+
+    :root {
+      --title-left: 30px;          /* N: 제목 왼쪽 여백 */
+      --title-top: 40px;           /* N: 제목 위쪽 간격 */
+      --title-bottom: 40px;        /* N: 제목 아래쪽 간격 */
+      --title-letter-spacing: 10px;/* N: 제목 글자 간격 */
+    }
+
+    h1 {
+      margin: var(--title-top) 0 var(--title-bottom) var(--title-left);
+      padding: 0;
+      letter-spacing: var(--title-letter-spacing);
+      text-align: left;
+    }
+
+    /* ================================= */
+    /* 이미지 피드 설정 */
+    /* ================================= */
+
+    .image-feed {
+      --image-size: 300px;       /* N: 이미지 크기 */
+      --image-gap: 30px;         /* N: 가로 이미지 간격 */
+      --row-gap: 50px;           /* N: 세로 줄 간격 */
+      --feed-margin-top: 0px;    /* N: 제목과 이미지 사이 추가 간격 */
+
+      display: grid;
+
+      /* 한 줄에 이미지 4개 */
+      grid-template-columns: repeat(4, var(--image-size));
+
+      /* 화면 너비 전체 사용 */
+      width: 100%;
+
+      /* 이미지들을 좌우로 분산 배치 */
+      justify-content: space-between;
+
+      /* 이미지 간격 */
+      column-gap: var(--image-gap);
+      row-gap: var(--row-gap);
+
+      margin-top: var(--feed-margin-top);
+    }
+
+    /* ================================= */
+    /* 개별 이미지 설정 */
+    /* ================================= */
+
+    .image-feed img {
+      display: block;
+      width: 100%;
+      height: var(--image-size);
+
+      /* 정사각형 */
+      aspect-ratio: 1 / 1;
+
+      /* 이미지 비율 유지하며 영역 채우기 */
+      object-fit: cover;
+
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ================================= */
+    /* 화면 크기별 설정 */
+    /* ================================= */
+
+    @media (max-width: 700px) {
+      .image-feed {
+        --image-size: calc((100vw - 40px) / 2);
+
+        grid-template-columns: repeat(2, var(--image-size));
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================= -->
+  <!-- 제목 -->
+  <!-- ================================= -->
+
+  <h1>I L L u s t r a t i o n</h1>
+
+
+  <!-- ================================= -->
+  <!-- 이미지 목록 -->
+  <!-- ================================= -->
+
+  <div class="image-feed">
+
+    <img src="Image/preview.png" alt="이미지 1">
+    <img src="Image/preview.png" alt="이미지 2">
+    <img src="Image/preview.png" alt="이미지 3">
+    <img src="Image/preview.png" alt="이미지 4">
+
+    <img src="Image/preview.png" alt="이미지 5">
+    <img src="Image/preview.png" alt="이미지 6">
+    <img src="Image/preview.png" alt="이미지 7">
+    <img src="Image/preview.png" alt="이미지 8">
+
+  </div>
+
+
+  <!-- ================================= -->
+  <!-- JavaScript -->
+  <!-- ================================= -->
+
+  <script>
+    // 현재 페이지는 정적인 이미지 피드이므로
+    // 별도의 JavaScript 기능이 필요하지 않습니다.
+  </script>
+
+</body>
+</html>
+
