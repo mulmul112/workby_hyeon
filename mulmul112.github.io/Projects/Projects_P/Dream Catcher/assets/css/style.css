@@ -88,12 +88,12 @@ body {
   --maincut-bottom: 20;
 
     /* MAIN CUT 이미지 */
-  --maincut-image-width: 97%;
+  --maincut-image-width: 95%;
   --maincut-column-gap: 0px;
   --maincut-row-gap: 0px;
 
   /* CONCEPT ART 전체 */
-  --conceptart-top: 160px;
+  --conceptart-top: 200px;
   --conceptart-left: 30px;
   --conceptart-right: 40px;
   --conceptart-row-gap: 60px;
@@ -127,6 +127,11 @@ body {
 
   /* Concept Art 이미지 좌우 확장 */
   --conceptart-image-full-width: 100vw;
+
+  /* MAIN CUT 하단 이미지 행 */
+  --maincut-gallery-top: 10px;
+  --maincut-gallery-count: 4;
+  --maincut-gallery-gap: 0px;
 }
 
 
@@ -688,4 +693,30 @@ body {
   width: calc(100vw - var(--conceptart-left));
   margin-left: calc(-1 * var(--conceptart-left));
   column-gap: 0;
+}
+
+/* ================================= */
+/* MAIN CUT 하단 이미지 행 */
+/* ================================= */
+
+.maincut-bottom-gallery {
+  display: grid;
+
+  grid-template-columns: repeat(
+    var(--maincut-gallery-count),
+    minmax(0, 1fr)
+  );
+
+  width: 100vw;
+  margin-top: var(--maincut-gallery-top);
+  margin-left: calc(-1 * var(--maincut-left));
+
+  column-gap: var(--maincut-gallery-gap);
+}
+
+.maincut-bottom-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
