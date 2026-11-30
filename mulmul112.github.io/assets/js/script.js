@@ -30,7 +30,7 @@ const popupOpen = document.querySelector('.popup-open');
 
 popupOpen.addEventListener('click', function(event) {
   event.stopPropagation();
-  popup.hidden = !popup.hidden;
+  popup.classList.toggle('is-open');
 });
 
 popup.addEventListener('click', function(event) {
@@ -39,11 +39,11 @@ popup.addEventListener('click', function(event) {
 
 document.addEventListener('click', function(event) {
   if (
-    !popup.hidden &&
+    popup.classList.contains('is-open') &&
     !popup.contains(event.target) &&
     !popupOpen.contains(event.target)
   ) {
-    popup.hidden = true;
+    popup.classList.remove('is-open');
   }
 });
 

@@ -12,44 +12,80 @@ html, body {
 
 /* 제목 공통 설정 */
 :root {
-  --title-left: 30px;
-  --title-top: 40px;
-  --title-bottom: 40px;
-  --title-letter-spacing: 10px;
+  --title-left: 40px;
+  --title-top: 52px;
+  --title-bottom: 78px;
+  --title-letter-spacing: 23px;
+
+  --list-right-gap: 45px; /* N: 화면 오른쪽과 리스트 사이 간격 */
 }
 
+
+/* 전체 기본 글꼴 */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 페이지 제목 */
 h1 {
+  font-family: Arial regular, Helvetica, sans-serif !important;
+  font-weight: 600 !important;  /* Bold */
   box-sizing: border-box;
   margin: var(--title-top) 0 var(--title-bottom) var(--title-left);
   padding: 0;
   letter-spacing: var(--title-letter-spacing);
   text-align: left;
+  font-size:35px;
+}
+
+/* 오른쪽 리스트 및 팝업 글꼴 */
+.side-list,
+.side-list button,
+.side-list a,
+.popup-content {
+  font-family: Arial, Helvetica, sans-serif !important;
 }
 
 /* 슬라이드쇼 + 리스트 전체 배치 */
 .content-layout {
   display: flex;
   align-items: flex-start;
-
-  gap: 25px;              /* X 조정: 슬라이드와 리스트 사이 간격 */
-  margin-top: 0px;        /* X 조정: 전체 영역 위아래 위치 */
-  margin-left: 0px;       /* X 조정: 전체 영역 좌우 위치 */
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: var(--list-right-gap);
+  gap: 25px;
+  margin: 0;
 }
 
-/* 슬라이드쇼 */
+/* 오른쪽 리스트 */
+.side-list {
+  width: 250px;
+  flex: 0 0 250px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: right;
+  margin-top: 50px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;       /* Bold */
+  letter-spacing: 2px;    /* 글자 간격 */
+}
+
 .slideshow {
   position: relative;
-  width: 1000px;          /* X 조정: 슬라이드 가로 크기 */
-  height: 500px;          /* X 조정: 슬라이드 세로 크기 */
+  width: auto;
+  height: 500px;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   background: #eee;
-  flex-shrink: 0;
+  margin-left: 00px;
 }
 
 .slide {
   position: absolute;
   top: 0;
-  left: 0;
+  left: ;
   width: 100%;
   height: 100%;
   opacity: 0;
@@ -69,20 +105,12 @@ h1 {
   display: block;
 }
 
-/* 오른쪽 리스트 */
-.side-list {
-  width: 250px;           /* X 조정: 리스트 영역 가로 크기 */
-  margin-top: 0px;        /* X 조정: 리스트 위아래 위치 */
-  margin-left: 0px;       /* X 조정: 리스트 좌우 위치 */
-  padding: 0px;           /* X 조정: 리스트 내부 여백 */
-
-  border: none;           /* 리스트 바깥 사각형 제거 */
-}
 
 /* 리스트 제목 */
 .side-list h3 {
-  font-size: 20px;        /* X 조정: 제목 글자 크기 */
+  font-size: 15px;        /* X 조정: 제목 글자 크기 */
   margin-bottom: 20px;    /* X 조정: 제목과 첫 항목 사이 간격 */
+
 }
 
 /* 리스트 기본 설정 */
@@ -92,12 +120,21 @@ h1 {
   margin: 0;
 }
 
+
 /* 리스트 항목 */
 .side-list li {
-  margin-bottom: 80px;    /* X 조정: 항목 사이 간격 */
-  font-size: 15px;        /* X 조정: 항목 글자 크기 */
+  margin-bottom: 80px;
+  font-size: 15px;
 }
 
+/* 3번 항목과 4번 항목 사이 간격 */
+.side-list li:nth-child(3) {
+  margin-bottom: 0;
+}
+
+.side-list li.item-four {
+  margin-top: 100px;
+}
 
 
 /* 두 번째 항목: 일반 리스트처럼 보이게 */
@@ -117,23 +154,51 @@ h1 {
   opacity: 0.6;
 }
 
-/* 팝업이 들어가는 두 번째 항목 */
-.popup-item {
-  position: relative;
-}
+/* ============================= */
+/* 팝업 영역 */
+/* ============================= */
 
 /* 팝업 영역 */
 .popup-content {
   position: static;
-  width: 300px; /* X 조정: 팝업 가로 크기 */
-  margin-top: 12px; /* X 조정: 팝업 위쪽 간격 */
-  margin-bottom: 15px; /* X 조정: 팝업 아래쪽 간격 */
-  padding: 10px 0; /* X 조정: 내부 여백 */
+  width: 70%;           /* N: 리스트 너비와 동일하게 */
+  margin-top: 12px;
+  margin-bottom: 15px;
+  margin-left: auto;  /* 오른쪽 정렬 */
+  padding: 10px 0;
+  box-sizing: border-box;
+  text-align: right;
+}
+
+
+/* 팝업 외곽 사각형 */
+.popup-list {
+  width: 100%;
+  border: 1px solid #e6e6e6;
   box-sizing: border-box;
 }
 
+/* 팝업 닫힘 */
 .popup-content[hidden] {
   display: none;
+}
+
+/* 팝업 열림 */
+.popup-content:not([hidden]) {
+  animation: popup-appear 0.6s ease forwards;  /*0.6 = N */
+}
+
+/* 팝업 등장 모션 */
+@keyframes popup-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);   /*-15 = N */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* 팝업 제목 */
@@ -142,12 +207,6 @@ h1 {
   margin: 0 0 15px 0; /* X 조정: 제목 아래 간격 */
 }
 
-/* 목록 테두리 */
-.popup-list {
-  width: 100%;
-  border: 1px solid #888;
-  box-sizing: border-box;
-}
 
 .popup-group {
   width: 100%;
@@ -159,17 +218,27 @@ h1 {
 }
 
 /* 상위 목록 버튼 */
+/* Team / Personal 버튼 */
 .popup-option {
   display: flex;
+  flex-direction: row-reverse;
   justify-content: space-between;
   align-items: center;
+
   width: 100%;
-  padding: 12px 15px; /* X 조정: 항목 내부 여백 */
+  padding: 12px 15px;
+
   border: none;
   background: white;
-  text-align: left;
+
   font-size: 15px;
+  text-align: right;
   cursor: pointer;
+}
+
+/* +, - 기호 */
+.popup-option .arrow {
+  margin: 0;
 }
 
 /* 하위 목록 */
@@ -196,13 +265,150 @@ h1 {
   width: 100%;
   padding: 10px;
   border: none;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #e6e6e6;
   background: transparent;
   text-align: left;
-  font-size: 14px;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .sub-option:last-child {
   border-bottom: none;
+}
+
+/* ================================= */
+/* CONTACT + HOME 버튼 */
+/* ================================= */
+
+:root {
+  --contact-home-gap: 25px; /* CONTACT와 홈 버튼 사이 간격 */
+  --contact-font-size: 14px; /* CONTACT 글자 크기 */
+  --contact-top: 20px; /* 위쪽 위치 */
+  --contact-right: 30px; /* 오른쪽 여백 */
+}
+
+.top-right-menu {
+  position: fixed;
+  top: var(--contact-top);
+  right: var(--contact-right);
+
+  display: flex;
+  align-items: center;
+  gap: var(--contact-home-gap);
+
+  z-index: 1000;
+}
+
+/* CONTACT 글자 */
+.contact-link {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--contact-font-size);
+  font-weight: 400;
+  color: #222;
+  text-decoration: none;
+}
+
+/* ================================= */
+/* CONTACT + HOME */
+/* ================================= */
+
+:root {
+  --menu-top: 20px;          /* 상단 위치 */
+  --menu-right: 40px;        /* 오른쪽 여백 */
+  --contact-home-gap: 55px;  /* 글자와 홈 버튼 사이 간격 */
+  --contact-font-size: 14px; /* CONTACT 글자 크기 */
+}
+
+.top-right-menu {
+  position: fixed;
+  top: var(--menu-top);
+  right: var(--menu-right);
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--contact-home-gap);
+
+  z-index: 1000;
+}
+
+/* CONTACT */
+.contact-link {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--contact-font-size);
+  font-weight: 700;
+  color: #222;
+  text-decoration: none;
+}
+
+/* HOME */
+.home-button {
+  position: relative;
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #222;
+  border-radius: 50%;
+  background: white;
+
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.home-button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #222;
+}
+
+.home-button:hover {
+  background: #222;
+}
+
+.home-button:hover::after {
+  background: white;
+}
+
+/* 오른쪽 리스트 글자 정렬 */
+.side-list {
+  text-align: right;
+}
+
+/* 팝업 내부 오른쪽 정렬 */
+.popup-content {
+  text-align: right;
+}
+
+
+/* 팝업 하위 항목 */
+.sub-option {
+  text-align: right;
+  padding-right: 15px;
+}
+
+/* 리스트 링크 밑줄 제거 */
+.side-list a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 방문한 링크 색상 유지 */
+.side-list a:visited {
+  color: inherit;
+}
+
+/* 리스트 버튼 기본 스타일 */
+.popup-open {
+  text-decoration: none;
+  color: inherit;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: inherit;
+  font-weight: 500 !important;
+  letter-spacing: 2px !important;
 }

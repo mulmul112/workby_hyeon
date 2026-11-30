@@ -1,15 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<title>Ji_Online archive</title>
-	<meta name="description" content="설명">
-	<meta name="keywords" content="키워드1, 키워드2">
-	<link rel="stylesheet" href="..boilerplate//assets/css/style.css">
-	<meta name="viewport" content="width=device-width, user-scalable=no">
+  <meta charset="utf-8">
+  <title>Ji_Online archive</title>
+  <meta name="description" content="설명">
+  <meta name="keywords" content="키워드1, 키워드2">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <meta name="viewport" content="width=device-width, user-scalable=no">
 </head>
 
 <body>
 
+  <!-- 오른쪽 상단 메뉴 -->
+ <nav class="top-right-menu">
+  <a href="#" class="contact-link">Contact</a>
+  <a href="../../../index.html" class="home-button" aria-label="Home"></a>
+</nav>
 
-<h1>Basic</h1>
+
+  <!-- 크레딧 -->
+ <section class="credit-section">
+  <img src="" alt="">
+
+  <h1><a href="Video_Play/index.html">Credit</a></h1>
+</section>
+
+
+  <!-- 아래 이미지 -->
+  <h2 class="concept-title">Concept Art</h2>
+  <div class="image-feed">
+
+    <img src="" alt="CA1">
+
+
+  </div>
+
+
+
+</html>
+
+<script src="assets/js/script.js">
+window.addEventListener("load", function () {
+
+  const duration = 20000; // 전체 스크롤 시간: 20초
+  const start = window.scrollY;
+  const distance = document.documentElement.scrollHeight
+                 - window.innerHeight;
+
+  if (distance <= 0) return;
+
+  let startTime = null;
+
+  function scrollAnimation(timestamp) {
+
+    if (!startTime) startTime = timestamp;
+
+    const progress = Math.min(
+      (timestamp - startTime) / duration,
+      1
+    );
+
+    // 천천히 일정한 속도로 아래로 이동
+    window.scrollTo(
+      0,
+      start + distance * progress
+    );
+
+    if (progress < 1) {
+      requestAnimationFrame(scrollAnimation);
+    }
+  }
+
+  requestAnimationFrame(scrollAnimation);
+
+});
+</script>
+
+</body>
