@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Ji_Online archive</title>
+	<meta name="description" content="설명">
+	<meta name="keywords" content="키워드1, 키워드2">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<meta name="viewport" content="width=device-width, user-scalable=no">
+</head>
+
+
+
+<body>
+
+<!--------홈버튼--->
+<div class="top-right-menu">
+  <a href="#" class="contact-link">CONTACT</a>
+  <a href="../index.html" class="home-button" aria-label="Home"></a>
+</div>
+
+<!------------------------------------------------제목-->
+
+<h1>J i s o o h y e o n</h1>
+
+
+
+<!------------------------------------------------슬라이드-->
+<style>
+/* 슬라이드 전체 영역 */
+.slideshow {
+  position: relative;
+  width: 950px;
+  height: 550px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+</style>
+<!------------------------------------------------슬라이드 + 리스트-->
+
+<div class="content-layout">
+
+  <!-- 왼쪽 슬라이드쇼 -->
+  <div class="slideshow">
+
+    <div class="slide active">
+      <img src="Image/jhibli1.png" alt="Image 1">
+    </div>
+
+    <div class="slide">
+      <img src="Image/jhibli2.png" alt="Image 2">
+    </div>
+
+    <div class="slide">
+      <img src="Image/jhibli3.png" alt="Image 3">
+    </div>
+
+    <div class="slide">
+      <img src="Image/jhibli4.png" alt="Image 4">
+    </div>
+
+</div>
+
+
+
+ <!-- 오른쪽 리스트 -->
+<div class="side-list">
+  <h4></h4>
+  <ul>
+    <li><a href="Hello/index.html">Hello</a></li>
+
+    <li class="popup-item">
+      <button class="popup-open" type="button">
+        Projects
+      </button>
+
+      <!-- ============================= -->
+	  <!-- Projects 항목 팝업창 -->
+	  <!-- ============================= -->
+      
+      <div class="popup-content" id="itemPopup" hidden>
+        <h7></h7>
+
+        <div class="popup-list">
+          <div class="popup-group">
+            <button class="popup-option" type="button">
+              Team <span class="arrow">＋</span>
+            </button>
+
+            <div class="sub-list" hidden>
+              <button class="sub-option" type="button" data-url="Projects/Projects_T/Game_Graphics/index.html"> Game Graphics </button>
+              <button class="sub-option" type="button" data-url="Projects/Projects_T/Dust Island/index.html"> 먼지섬</button>
+              <button class="sub-option" type="button" data-url="Projects/Projects_T/Splash Slish/index.html"> 웅덩풍덩</button>
+            </div>
+          </div>
+
+          <div class="popup-group">
+            <button class="popup-option" type="button">
+              Personal <span class="arrow">＋</span>
+            </button>
+
+            <div class="sub-list" hidden>
+              <button class="sub-option" type="button" data-url="Projects/Projects_P/Dream Catcher/index.html"> Dream Catcher </button>
+              <button class="sub-option" type="button" data-url="Projects/Projects_P/Temple Creep/index.html"> Temple Creep</button>
+              <button class="sub-option" type="button" data-url="Projects/Projects_P/SOG/index.html"> Sense of Goodbye</button>
+              <button class="sub-option" type="button" data-url="Projects/Projects_P/Polariod/index.html"> Polariod</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- ============================= -->
+	<!-- Projects 항목 팝업창 -->
+	<!-- ============================= -->
+      
+
+    <li><a href="Illustration/index.html">Illustration</a></li>
+    <br><br><br><br><br><br><br><br><br>
+    <li class="item-four"><a href="../../Finearts/index.html">Fine Atrs</a></li>
+  </ul>
+</div>
+
+
+
+
+
+
+
+
+<script>
+
+/* ================================= */
+/* 1. 슬라이드쇼 */
+/* ================================= */
+
+(function() {
+
+  const slideshow = document.querySelector('.slideshow');
+  if (!slideshow) return;
+
+  const slides = slideshow.querySelectorAll('.slide');
+  if (slides.length === 0) return;
+
+  let currentSlide = 0;
+
+  setInterval(function() {
+
+    slides[currentSlide].classList.remove('active');
+
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    slides[currentSlide].classList.add('active');
+
+  }, 5000);
+
+})();
+
+
+/* ================================= */
+/* 2. 팝업 열기 및 바깥 클릭 시 닫기 */
+/* ================================= */
+
+const popup = document.querySelector('#itemPopup');
+const popupOpen = document.querySelector('.popup-open');
+
+// 두 번째 항목 클릭 → 팝업 열기 / 닫기
+popupOpen.addEventListener('click', function(event) {
+
+  event.stopPropagation();
+
+  popup.hidden = !popup.hidden;
+
+});
+
+// 팝업 내부 클릭 → 바깥 클릭 처리 방지
+popup.addEventListener('click', function(event) {
+
+  event.stopPropagation();
+
+});
+
+// 팝업 바깥 클릭 → 팝업 닫기
+document.addEventListener('click', function(event) {
+
+  if (
+    !popup.hidden &&
+    !popup.contains(event.target) &&
+    !popupOpen.contains(event.target)
+  ) {
+
+    popup.hidden = true;
+
+  }
+
+});
+
+
+/* ================================= */
+/* 3. 1차 리스트 → 2차 리스트 */
+/* ================================= */
+
+document.querySelectorAll('.popup-group').forEach(function(group) {
+
+  const mainButton = group.querySelector('.popup-option');
+  const subList = group.querySelector('.sub-list');
+  const arrow = group.querySelector('.arrow');
+
+  mainButton.addEventListener('click', function(event) {
+
+    event.stopPropagation();
+
+    // 현재 선택한 항목의 하위 리스트 열고 닫기
+    subList.hidden = !subList.hidden;
+
+    // 열림 상태에 따라 기호 변경
+    arrow.textContent = subList.hidden ? '＋' : '－';
+
+  });
+
+});
+
+
+/* ================================= */
+/* 4. 하위 버튼 페이지 이동 */
+/* ================================= */
+
+document.querySelectorAll('.sub-option').forEach(function(button) {
+
+  button.addEventListener('click', function(event) {
+
+    event.stopPropagation();
+
+    const targetUrl = button.getAttribute('data-url');
+
+    if (targetUrl) {
+      window.location.href = targetUrl;
+    }
+
+  });
+
+});
+
+</script>
+
+
+
+</body>
+
+</html>

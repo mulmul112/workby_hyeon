@@ -1,0 +1,177 @@
+/* ================================= */
+/* 기본 설정 */
+/* ================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+/* ================================= */
+/* 제목 설정 */
+/* ================================= */
+
+:root {
+  --title-left: 40px;
+  --title-top: 52px;
+  --title-bottom: 78px;
+  --title-letter-spacing: 23px;
+}
+
+/* 전체 기본 글꼴 */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 페이지 제목 */
+h1 {
+  font-family: Arial regular, Helvetica, sans-serif !important;
+  font-weight: 600 !important;
+  box-sizing: border-box;
+  font-size:35px;
+
+  margin:
+    var(--title-top)
+    0
+    var(--title-bottom)
+    var(--title-left);
+
+  padding: 0;
+  letter-spacing: var(--title-letter-spacing);
+  text-align: left;
+}
+
+
+/* ================================= */
+/* 이미지 피드 설정 */
+/* ================================= */
+
+.image-feed {
+  --image-size: 300px;   /* 개별 이미지 크기 */
+  --images-per-row: 4;   /* 한 줄에 들어갈 이미지 개수 */
+  --image-gap: 30px;     /* 가로 이미지 간격 */
+  --row-gap: 50px;       /* 세로 줄 간격 */
+  --feed-margin-top: 0px; /* 제목과 이미지 사이 추가 간격 */
+
+  display: grid;
+
+  grid-template-columns: repeat(
+    var(--images-per-row),
+    var(--image-size)
+  );
+
+  width: 100%;
+  justify-content: space-between;
+
+  column-gap: var(--image-gap);
+  row-gap: var(--row-gap);
+
+  margin-top: var(--feed-margin-top);
+}
+
+/* ================================= */
+/* 개별 이미지 설정 */
+/* ================================= */
+
+.image-feed img {
+  display: block;
+  width: 100%;
+  height: var(--image-size);
+
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================= */
+/* 화면 크기별 설정 */
+/* ================================= */
+
+@media (max-width: 700px) {
+  .image-feed {
+    --image-size: calc((100vw - 40px) / 2);
+    --images-per-row: 2;
+
+    justify-content: space-between;
+  }
+}
+
+
+/* ================================= */
+/* CONTACT + HOME */
+/* ================================= */
+
+:root {
+  --menu-top: 20px;          /* 상단 위치 */
+  --menu-right: 40px;        /* 오른쪽 여백 */
+  --contact-home-gap: 55px;  /* 글자와 홈 버튼 사이 간격 */
+  --contact-font-size: 14px; /* CONTACT 글자 크기 */
+}
+
+.top-right-menu {
+  position: fixed;
+  top: var(--menu-top);
+  right: var(--menu-right);
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--contact-home-gap);
+
+  z-index: 1000;
+}
+
+/* CONTACT */
+.contact-link {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--contact-font-size);
+  font-weight: 700;
+  color: #222;
+  text-decoration: none;
+}
+
+/* HOME */
+.home-button {
+  position: relative;
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #222;
+  border-radius: 50%;
+  background: white;
+
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.home-button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #222;
+}
+
+.home-button:hover {
+  background: #222;
+}
+
+.home-button:hover::after {
+  background: white;
+}
