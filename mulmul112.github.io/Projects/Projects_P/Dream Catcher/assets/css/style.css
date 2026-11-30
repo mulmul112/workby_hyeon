@@ -134,6 +134,9 @@ body {
   --maincut-gallery-gap: 0px;
 }
 
+/* ================================= */
+/* CREDIT */
+/* ================================= */
 
 .credit-section {
   position: relative;
@@ -149,16 +152,16 @@ body {
   --title-letter-spacing: 1px;
 
   /* Credit 글씨 및 박스 */
---credit-title-y: 60%;
---credit-font-size: 20px;
---credit-font-family: Arial, Helvetica, sans-serif;
---credit-font-weight: 400;
---credit-letter-spacing: 2px;
+  --credit-title-y: 60%;
+  --credit-font-size: 20px;
+  --credit-font-family: Arial, Helvetica, sans-serif;
+  --credit-font-weight: 400;
+  --credit-letter-spacing: 2px;
 
-/* Credit 사각형 */
---credit-box-padding: 10px 20px;
---credit-box-border: 1px solid #222;
---credit-box-background: white;
+  /* Credit 사각형 */
+  --credit-box-padding: 10px 20px;
+  --credit-box-border: 1px solid #222;
+  --credit-box-background: white;
 
   /* 오른쪽 상단 메뉴 */
   --menu-top: 20px;
@@ -166,12 +169,44 @@ body {
   --menu-gap: 40px;
   --menu-font-size: 14px;
 
-  /*크레딧 이미지 영역*/
-  --credit-image-height: 600px; /*-----------------------------------여기서 조정해라*/
+  /* 크레딧 이미지 영역 */
+  --credit-image-height: 600px;
 
   /* 하단 이미지 영역 */
   --image-top-gap: 100px;
 }
+
+
+/* ================================= */
+/* CREDIT 배경 이미지 + GIF */
+/* ================================= */
+
+.credit-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 검은 화면 이미지 */
+.credit-background {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 중앙 GIF */
+.credit-gif {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 20%;
+  height: auto;
+  object-fit: contain;
+}
+
 
 
 /* ================================= */
@@ -290,7 +325,7 @@ body {
 
 /* 제목과 선을 묶는 영역 */
 .concept-heading {
-  margin-top: 60px;
+  margin-top: 75px;
   margin-left: 35px;
   margin-right: 40px;
 }
@@ -719,4 +754,8 @@ body {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+html, body {
+  overflow-x: hidden;
 }
