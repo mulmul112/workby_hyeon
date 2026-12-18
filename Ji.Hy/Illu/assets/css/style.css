@@ -1,0 +1,765 @@
+
+/* ================================= */
+/* 1. BASIC RESET */
+/* ================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+}
+
+
+/* ================================= */
+/* 2. ROOT VARIABLES */
+/* ================================= */
+
+:root {
+
+  --title-left: 40px;
+  --title-top: 130px;
+  --title-font-size: 35px;
+  --title-letter-spacing: 12px;
+  --title-font-weight: 400;
+
+ /* CONTACT 위치 */
+  --contact-top: 45px;
+  --contact-right: 250px;
+
+  /* MENU 위치 */
+  --menu-top: 45px;
+  --menu-right: 130px;
+
+  /* CONTACT 개별 정렬 */
+  --contact-dot-y: 0px;
+  --contact-text-y: 0px;
+  --contact-dot-size: 12px;
+  --contact-font-size: 18px;
+  --contact-gap: 12px;
+
+  /* MENU 개별 정렬 */
+  --menu-dot-y: 0px;
+  --menu-text-y: 0px;
+  --menu-dot-size: 12px;
+  --menu-font-size: 18px;
+  --menu-gap: 12px;
+
+
+  /* CONTACT POPUP */
+  --contact-popup-top: 10px;
+  --contact-popup-right: 20px;
+  --contact-popup-width: 125px;
+  --contact-popup-padding: 15px;
+  --contact-popup-font-size: 12px;
+
+  /* CONTACT POPUP DETAIL */
+  --contact-detail-font-size: 10px;
+  --contact-detail-gap: 8px;
+  --contact-group-gap: 18px;
+
+
+  /* MENU POPUP */
+  --menu-popup-top: 10px;;
+  --menu-popup-lefr:20px;
+  --menu-popup-width: 175px;
+  --menu-popup-padding: 18px;
+  --menu-popup-padding-top: 14px;
+  --menu-popup-gap: 18px;
+  --menu-popup-font-size: 12px;
+
+
+  /* PROJECT SUBMENU */
+  --submenu-font-size: 10px;
+  --submenu-padding: 10px;
+  --submenu-gap: 15px;
+
+
+  /* MAIN */
+
+  --main-background: #d8d8d8;
+
+  /* ILLUSTRATION */
+
+  --illustration-padding-top: 30px;
+  --illustration-padding-left: 30px;
+  --illustration-padding-right: 30px;
+
+  --illustration-columns: 4;
+  --illustration-gap: 25px;
+  --illustration-image-ratio: 1 / 1;
+
+}
+
+
+/* ================================= */
+/* 3. PAGE STRUCTURE */
+/* ================================= */
+
+.fixed-page {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+/* ================================= */
+/* 4. FIXED HEADER */
+/* ================================= */
+
+.page-fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: var(--header-height);
+
+  background: white;
+  z-index: 100;
+}
+
+
+/* TITLE */
+
+.page-fixed-header h1 {
+  position: absolute;
+
+  top: var(--title-top);
+  left: var(--title-left);
+
+  margin: 0;
+  padding: 0;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--title-font-size);
+  font-weight: var(--title-font-weight);
+  letter-spacing: var(--title-letter-spacing);
+}
+
+
+/* ================================= */
+/* 5. HEADER POPUP AREA */
+/* ================================= */
+
+.header-popup-area {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1200;
+  pointer-events: none;
+}
+
+
+/* ================================= */
+/* 6. CONTACT + MENU */
+/* ================================= */
+
+.top-right-menu {
+
+  position: fixed;
+
+  top: var(--contact-top);
+  right: var(--contact-right);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--contact-menu-gap);
+
+  z-index: 1200;
+
+}
+
+
+/* CONTACT */
+
+.contact-link {
+
+  font-size: var(--contact-font-size);
+
+  font-weight: 400;
+
+  color: #222;
+
+  text-decoration: none;
+
+}
+
+.contact-link:hover {
+
+  opacity: 0.6;
+
+}
+
+
+/* MENU BUTTON */
+
+.menu-button {
+
+  width: var(--menu-size);
+  height: var(--menu-size);
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #171717;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+}
+
+.menu-button:hover {
+
+  background: #555;
+
+}
+
+.menu-button[aria-expanded="true"] {
+
+  transform: rotate(45deg);
+
+}
+
+
+/* ================================= */
+/* 7. NAVIGATION POPUP */
+/* ================================= */
+
+.navigation-popup {
+
+  position: fixed;
+
+  top: var(--popup-top);
+  right: var(--popup-right);
+
+  width: var(--popup-width);
+
+  padding: 10px 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f3f3f3;
+
+  border-radius: 10px;
+
+  z-index: 1100;
+
+}
+
+
+/* POPUP HIDDEN */
+
+.navigation-popup[hidden] {
+
+  display: none;
+
+}
+
+
+/* POPUP LINKS */
+
+.navigation-popup a {
+
+  display: block;
+
+  padding: 10px 14px;
+
+  font-size: 13px;
+
+  color: #222;
+
+  text-decoration: none;
+
+}
+
+.navigation-popup a:hover {
+
+  background: #e5e5e5;
+
+}
+
+
+/* POPUP ANIMATION */
+
+.navigation-popup:not([hidden]) {
+
+  animation: popup-appear 0.3s ease;
+
+}
+
+@keyframes popup-appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(-10px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+
+/* ================================= */
+/* 9. CONTENT SCROLL AREA */
+/* ================================= */
+
+.page-scroll-area {
+  position: fixed;
+
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+/* ================================= */
+/* 10. MAIN PAGE */
+/* ================================= */
+
+.main-page .page-scroll-area {
+  background: var(--main-background);
+}
+
+.main-visual {
+  width: 100%;
+  height: calc(100vh - var(--header-height));
+
+  background: var(--main-background);
+  overflow: hidden;
+}
+
+.main-visual img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* ================================= */
+/* 11. ILLUSTRATION PAGE */
+/* ================================= */
+
+.illustration-page .page-scroll-area {
+  background: white;
+}
+
+.illustration-section {
+  width: 100%;
+
+  padding-top: var(--illustration-padding-top);
+  padding-left: var(--illustration-padding-left);
+  padding-right: var(--illustration-padding-right);
+  padding-bottom: 50px;
+}
+
+
+/* IMAGE GRID */
+
+
+/* ================================= */
+/* ILLUSTRATION GRID */
+/* ================================= */
+
+.illustration-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  column-gap: 30px;
+  row-gap: 50px;
+
+  width: 100%;
+}
+
+.illustration-item {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.illustration-item img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+
+/* ================================= */
+/* 12. IMAGE OVERLAY */
+/* ================================= */
+
+.image-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  background: rgba(0, 0, 0, 0.9);
+
+  z-index: 2000;
+  cursor: pointer;
+}
+
+.image-overlay.active {
+  display: flex;
+}
+
+.overlay-image {
+  display: block;
+
+  max-width: 90vw;
+  max-height: 90vh;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+  cursor: default;
+}
+
+
+/* ================================= */
+/* 13. RESPONSIVE */
+/* ================================= */
+
+@media (max-width: 900px) {
+  .illustration-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .illustration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*---------------------------------------------------------------------------------------*/
+
+/* ================================= */
+/* HEADER POPUP AREA */
+/* ================================= */
+
+.header-popup-area {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+
+/* ================================= */
+/* CONTACT */
+/* ================================= */
+
+.contact-area {
+  position: absolute;
+  top: var(--contact-top);
+  right: var(--contact-right);
+  pointer-events: auto;
+}
+
+.contact-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--contact-gap);
+
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.contact-dot {
+  flex-shrink: 0;
+  position: relative;
+  top: var(--contact-dot-y);
+
+  width: var(--contact-dot-size);
+  height: var(--contact-dot-size);
+  border-radius: 50%;
+  background: #d8d8d8;
+}
+
+.contact-label {
+  position: relative;
+  top: var(--contact-text-y);
+
+  font-size: var(--contact-font-size);
+  line-height: 1;
+  color: #222;
+}
+
+/* CONTACT POPUP */
+
+.contact-popup {
+  position: absolute;
+  top: calc(100% + var(--contact-popup-top));
+  left: var(--contact-popup-left);
+  width: var(--contact-popup-width);
+  padding: var(--contact-popup-padding);
+
+  display: none;
+  flex-direction: column;
+  gap: 0;
+
+  box-sizing: border-box;
+  background: #f1f1f1;
+  border-radius: 16px;
+  z-index: 1201;
+}
+
+.contact-popup.active {
+  display: flex;
+}
+
+.contact-popup a {
+  font-size: var(--contact-popup-font-size);
+  color: #222;
+  text-decoration: none;
+}
+
+/* 메일 주소와 인스타그램 주소 */
+.contact-popup a:nth-child(2),
+.contact-popup a:nth-child(4) {
+  font-size: var(--contact-detail-font-size);
+  margin-top: var(--contact-detail-gap);
+}
+
+/* 각 항목 사이 간격 */
+.contact-popup a:nth-child(2) {
+  margin-bottom: var(--contact-group-gap);
+}
+
+
+/* ================================= */
+/* MENU */
+/* ================================= */
+
+.menu-area {
+  position: absolute;
+  top: var(--menu-top);
+  right: var(--menu-right);
+  pointer-events: auto;
+}
+
+.menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-gap);
+
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.menu-dot {
+  flex-shrink: 0;
+  position: relative;
+  top: var(--menu-dot-y);
+
+  width: var(--menu-dot-size);
+  height: var(--menu-dot-size);
+  border-radius: 50%;
+  background: #d8d8d8;
+}
+
+.menu-label {
+  position: relative;
+  top: var(--menu-text-y);
+
+  font-size: var(--menu-font-size);
+  line-height: 1;
+  color: #222;
+}
+
+
+/* ================================= */
+/* MENU POPUP */
+/* ================================= */
+
+.menu-popup {
+  position: absolute;
+
+  /* Menu 글자 왼쪽에 맞춤 */
+  top: calc(100% + var(--menu-popup-top));
+  left: var(--menu-popup-left);
+  right: auto;
+
+  display: none;
+  flex-direction: column;
+  gap: var(--menu-popup-gap);
+
+  width: var(--menu-popup-width);
+  padding:
+  var(--menu-popup-padding-top)
+  var(--menu-popup-padding)
+  var(--menu-popup-padding);
+  box-sizing: border-box;
+
+  background: #f1f1f1;
+  border-radius: 18px;
+  z-index: 1201;
+}
+
+.menu-popup.active {
+  display: flex;
+}
+
+
+/* MAIN MENU TEXT */
+
+.menu-popup > a,
+.project-title {
+  display: block;
+  width: 100%;
+
+  font-family: Arial, sans-serif;
+  font-size: var(--menu-popup-font-size);
+  line-height: 1.2;
+  letter-spacing: 1px;
+
+  color: #222;
+  text-decoration: none;
+}
+
+
+/* ================================= */
+/* VIDEO PROJECT */
+/* ================================= */
+
+.project-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.project-title {
+  white-space: nowrap;
+}
+
+
+/* WHITE SUBMENU BOX */
+
+.project-submenu {
+  position: static;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--submenu-gap);
+
+  width: 100%;
+  padding: var(--submenu-padding);
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+}
+
+.project-submenu a {
+  display: block;
+  width: 100%;
+
+  font-family: Arial, sans-serif;
+  font-size: var(--submenu-font-size);
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+
+  color: #222;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+
+/* ================================= */
+/* FINAL FONT SIZE OVERRIDE */
+/* ================================= */
+
+/* CONTACT 글자 */
+.contact-trigger {
+  font-size: var(--contact-font-size) !important;
+}
+
+.contact-trigger span:last-child {
+  font-size: var(--contact-font-size) !important;
+}
+
+/* MENU 글자 */
+.menu-trigger {
+  font-size: var(--menu-font-size) !important;
+}
+
+.menu-trigger span:last-child {
+  font-size: var(--menu-font-size) !important;
+}
+
+/* 메뉴 상위 항목 */
+.menu-popup > a,
+.menu-popup .project-trigger {
+  font-size: var(--menu-popup-font-size) !important;
+}
+
+/* 메뉴 하위 항목 */
+.project-submenu a {
+  font-size: var(--submenu-font-size) !important;
+}
+
