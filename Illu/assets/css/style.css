@@ -89,16 +89,17 @@ body {
 
   --main-background: #d8d8d8;
 
-  /* ILLUSTRATION */
+ /* ILLUSTRATION */
 
   --illustration-padding-top: 30px;
   --illustration-padding-left: 30px;
   --illustration-padding-right: 30px;
 
   --illustration-columns: 4;
-  --illustration-gap: 25px;
-  --illustration-image-ratio: 1 / 1;
+  --illustration-gap: 30px;
 
+  /* 썸네일 비율 */
+  --illustration-image-ratio: 4 / 3;
 }
 
 
@@ -391,49 +392,48 @@ body {
 /* IMAGE GRID */
 
 
+
 /* ================================= */
 /* ILLUSTRATION GRID */
 /* ================================= */
 
 .illustration-grid {
   display: grid;
-
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  column-gap: 30px;
+  grid-template-columns: repeat(var(--illustration-columns), minmax(0, 1fr));
+  column-gap: var(--illustration-gap);
   row-gap: 50px;
-
   width: 100%;
 }
 
 .illustration-item {
   display: block;
+  position: relative;
 
   width: 100%;
-  min-width: 0;
+  aspect-ratio: var(--illustration-image-ratio);
 
   padding: 0;
   border: none;
+  background: #f5f5f5;
 
-  background: transparent;
-
-  cursor: pointer;
   overflow: hidden;
+  cursor: pointer;
 }
 
+/* 중앙 크롭 */
 .illustration-item img {
   display: block;
 
   width: 100%;
-  height: auto;
+  height: 100%;
 
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 
-
 /* ================================= */
-/* 12. IMAGE OVERLAY */
+/* IMAGE OVERLAY */
 /* ================================= */
 
 .image-overlay {
@@ -441,26 +441,25 @@ body {
   inset: 0;
 
   display: none;
-
   align-items: center;
   justify-content: center;
 
   padding: 40px;
-
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.92);
 
   z-index: 2000;
-  cursor: pointer;
+  cursor: default;
 }
 
 .image-overlay.active {
   display: flex;
 }
 
+/* 원본 이미지 */
 .overlay-image {
   display: block;
 
-  max-width: 90vw;
+  max-width: 85vw;
   max-height: 90vh;
 
   width: auto;
@@ -470,9 +469,80 @@ body {
   cursor: default;
 }
 
+/* 이전 / 다음 버튼 */
+.overlay-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 70px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: white;
+  font-size: 38px;
+  font-weight: 300;
+
+  cursor: pointer;
+  z-index: 2001;
+}
+
+.overlay-arrow:hover {
+  opacity: 0.55;
+}
+
+.overlay-arrow.prev {
+  left: 25px;
+}
+
+.overlay-arrow.next {
+  right: 25px;
+}
+
 
 /* ================================= */
-/* 13. RESPONSIVE */
+/* RESPONSIVE */
+/* ================================= */
+
+@media (max-width: 900px) {
+  .illustration-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .illustration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overlay-arrow {
+    width: 35px;
+    font-size: 28px;
+  }
+
+  .overlay-arrow.prev {
+    left: 5px;
+  }
+
+  .overlay-arrow.next {
+    right: 5px;
+  }
+
+  .overlay-image {
+    max-width: 82vw;
+  }
+}
+
+
+/* ================================= */
+/* RESPONSIVE */
 /* ================================= */
 
 @media (max-width: 900px) {
@@ -486,6 +556,7 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 
 /*---------------------------------------------------------------------------------------*/
 
@@ -763,3 +834,170 @@ body {
   font-size: var(--submenu-font-size) !important;
 }
 
+
+
+/* ================================= */
+/* ILLUSTRATION PAGE FIX */
+/* ================================= */
+
+:root {
+  /* 상단 고정 영역 높이 */
+  --header-height: 200px;
+
+  /* 이미지 그리드 */
+  --illustration-columns: 4;
+  --illustration-gap: 30px;
+  --illustration-image-ratio: 1 / 1;
+}
+
+/* 페이지 기본 구조 */
+.illustration-page {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 상단 고정 헤더 */
+.illustration-page .page-fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: #fff;
+  z-index: 1000;
+}
+
+/* 제목 */
+.illustration-page .page-fixed-header h1 {
+  position: absolute;
+  top: var(--title-top);
+  left: var(--title-left);
+  display: block;
+  margin: 0;
+  color: #222;
+  font-size: var(--title-font-size);
+  font-weight: var(--title-font-weight);
+  letter-spacing: var(--title-letter-spacing);
+  line-height: 1.2;
+  z-index: 1001;
+}
+
+/* 스크롤 영역 */
+.illustration-page .page-scroll-area {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 이미지 영역 */
+.illustration-page .illustration-section {
+  width: 100%;
+  padding:
+    var(--illustration-padding-top)
+    var(--illustration-padding-right)
+    50px
+    var(--illustration-padding-left);
+}
+
+/* 4열 그리드 */
+.illustration-page .illustration-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--illustration-columns), minmax(0, 1fr));
+  gap: 50px var(--illustration-gap);
+  width: 100%;
+}
+
+/* 썸네일 영역 - 모두 동일한 크기 */
+.illustration-page .illustration-item {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--illustration-image-ratio);
+
+  padding: 0;
+  border: none;
+  background: #f5f5f5;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* 썸네일 이미지 */
+.illustration-page .illustration-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 전체 이미지 팝업 */
+.illustration-page .image-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 2000;
+  cursor: pointer;
+}
+
+.illustration-page .image-overlay.active {
+  display: flex;
+}
+
+.illustration-page .overlay-image {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: default;
+}
+
+/* 화면 크기 대응 */
+@media (max-width: 900px) {
+  .illustration-page .illustration-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .illustration-page .illustration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* ILLUSTRATION THUMBNAIL FIX */
+
+.illustration-page .illustration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 50px 30px;
+}
+
+.illustration-page .illustration-item {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: transparent;
+}
+
+.illustration-page .illustration-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
