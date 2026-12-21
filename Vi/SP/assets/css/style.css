@@ -1,0 +1,1224 @@
+
+/* ================================= */
+/* 1. RESET */
+/* ================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #f4f4f4;
+}
+
+
+/* ================================= */
+/* 2. ROOT VARIABLES */
+/* ================================= */
+
+:root {
+
+  /* PAGE */
+  --page-width: 100%;
+
+  /* TITLE */
+
+  --title-left: 40px;
+  --title-top: 130px;
+  --title-font-size: 35px;
+  --title-letter-spacing: 12px;
+  --title-font-weight: 400;
+
+
+  /* FIXED HEADER */
+
+  --header-height: 200px;
+
+ /* ================================= */
+ /* HEADER POSITION */
+ /* ================================= */
+
+  /* CONTACT 위치 */
+  --contact-top: 45px;
+  --contact-right: 250px;
+
+  /* MENU 위치 */
+  --menu-top: 45px;
+  --menu-right: 130px;
+
+  /* CONTACT 개별 정렬 */
+  --contact-dot-y: 0px;
+  --contact-text-y: 0px;
+  --contact-dot-size: 12px;
+  --contact-font-size: 18px;
+  --contact-gap: 12px;
+
+  /* MENU 개별 정렬 */
+  --menu-dot-y: 0px;
+  --menu-text-y: 0px;
+  --menu-dot-size: 12px;
+  --menu-font-size: 18px;
+  --menu-gap: 12px;
+
+
+  --section-title-font-size: 20px;
+  --storyboard-title-extra-gap: 15px;
+
+
+  /* CONTACT POPUP */
+  --contact-popup-top: 10px;
+  --contact-popup-right: 20px;
+  --contact-popup-width: 125px;
+  --contact-popup-padding: 15px;
+  --contact-popup-font-size: 12px;
+
+  /* CONTACT POPUP DETAIL */
+  --contact-detail-font-size: 10px;
+  --contact-detail-gap: 8px;
+  --contact-group-gap: 18px;
+
+
+  /* MENU POPUP */
+  --menu-popup-top: 10px;;
+  --menu-popup-lefr:20px;
+  --menu-popup-width: 175px;
+  --menu-popup-padding: 18px;
+  --menu-popup-padding-top: 14px;
+  --menu-popup-gap: 18px;
+  --menu-popup-font-size: 12px;
+
+
+  /* PROJECT SUBMENU */
+  --submenu-font-size: 10px;
+  --submenu-padding: 10px;
+  --submenu-gap: 15px;
+
+
+  /* CONTENT */
+  --content-padding: 40px;
+
+  /* GIF */
+  --credit-height: 400px;
+
+
+
+  /* VIDEO */
+  --video-width: 60%;
+  --video-margin-top: 75px;
+  --video-margin-bottom: 200px;
+  --video-title-bottom: 22px;
+
+  --video-description-width: 210px;  /* 텍스트 박스 너비 */
+  --video-description-padding-x: 18px; /* 좌우 내부 간격 */
+  --video-description-padding-y: 5px; /* 상하 내부 간격 */
+  --video-description-gap: 50px; 
+
+  /* VIDEO / STORYBOARD 간격 */
+  --storyboard-margin-bottom: 150px;
+
+  /* STORYBOARD */
+  --story-columns: 4;
+  --story-gap: 10px;
+
+
+  /* STORYBOARD / MAIN CUT 간격 */
+  --storyboard-margin-bottom: 100px;
+
+    /* MAIN CUT */
+  --maincut-width: 60%;
+  --maincut-border: 3px;
+
+  /* MAIN CUT IMAGE POSITION */
+  --maincut-offset-x: 0px;
+  --maincut-offset-y: -60px;
+
+  /* MAIN CUT ARROWS */
+  --maincut-arrow-top: 10px;
+  --maincut-arrow-size: 17px;
+  --maincut-arrow-gap: 2px;
+  --maincut-arrow-left: 140px;
+
+  /* MAIN CUT SPACING */
+  --maincut-margin-bottom: 170px;
+
+    /* CONCEPT / PLOT */
+  --concept-width: 100%;
+  --concept-height: 450px;
+  --concept-panel-width: 190px;
+  --concept-gap: 15px;
+  --concept-image-width: 100%;
+
+    /* CONCEPT ARROWS */
+  --concept-arrow-size: 17px;
+  --concept-title-arrow-gap: 40px;
+  --concept-arrow-gap: 8px;
+  --concept-arrow-offset-y: 15px;
+
+
+}
+
+
+/* ================================= */
+/* 3. PAGE STRUCTURE */
+/* ================================= */
+
+.dreamcatcher-page {
+  overflow: hidden;
+}
+
+/* FIXED HEADER */
+
+.page-fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: var(--header-height);
+
+  background: #fff;
+  z-index: 1000;
+}
+
+/* TITLE */
+
+.page-fixed-header .site-title {
+  position: absolute;
+
+  top: var(--title-top);
+  left: var(--title-left);
+
+  margin: 0;
+  padding: 0;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--title-font-size);
+  font-weight: var(--title-font-weight);
+  letter-spacing: var(--title-letter-spacing);
+  line-height: 1;
+
+  color: #222;
+}
+
+.page-scroll-area {
+  position: fixed;
+  top: var(--header-height);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(100%, var(--page-width));
+  height: calc(100vh - var(--header-height));
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: white;
+}
+
+
+/* ================================= */
+/* 6. CONTACT + MENU */
+/* ================================= */
+
+.top-right-menu {
+
+  position: fixed;
+
+  top: var(--contact-top);
+  right: var(--contact-right);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--contact-menu-gap);
+
+  z-index: 1200;
+
+}
+
+
+/* CONTACT */
+
+.contact-link {
+
+  font-size: var(--contact-font-size);
+
+  font-weight: 400;
+
+  color: #222;
+
+  text-decoration: none;
+
+}
+
+.contact-link:hover {
+
+  opacity: 0.6;
+
+}
+
+
+/* MENU BUTTON */
+
+.menu-button {
+
+  width: var(--menu-size);
+  height: var(--menu-size);
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #171717;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+}
+
+.menu-button:hover {
+
+  background: #555;
+
+}
+
+.menu-button[aria-expanded="true"] {
+
+  transform: rotate(45deg);
+
+}
+
+
+/* ================================= */
+/* 7. NAVIGATION POPUP */
+/* ================================= */
+
+.navigation-popup {
+
+  position: fixed;
+
+  top: var(--popup-top);
+  right: var(--popup-right);
+
+  width: var(--popup-width);
+
+  padding: 10px 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f3f3f3;
+
+  border-radius: 10px;
+
+  z-index: 1100;
+
+}
+
+
+/* POPUP HIDDEN */
+
+.navigation-popup[hidden] {
+
+  display: none;
+
+}
+
+
+/* POPUP LINKS */
+
+.navigation-popup a {
+
+  display: block;
+
+  padding: 10px 14px;
+
+  font-size: 13px;
+
+  color: #222;
+
+  text-decoration: none;
+
+}
+
+.navigation-popup a:hover {
+
+  background: #e5e5e5;
+
+}
+
+
+/* POPUP ANIMATION */
+
+.navigation-popup:not([hidden]) {
+
+  animation: popup-appear 0.3s ease;
+
+}
+
+@keyframes popup-appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(-10px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+
+/* ================================= */
+/* 6. GIF SECTION */
+/* ================================= */
+
+.credit-section {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.credit-gif {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.credit-background {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+
+/* ================================= */
+/* 8. COMMON SECTION TITLE */
+/* ================================= */
+
+.section-title {
+  width: 100%;
+
+  margin-bottom: 22px;
+  padding-top: 15px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+
+  border-top: 1px solid #ccc;
+
+  font-size: var(--section-title-font-size);
+  font-weight: 400;
+}
+
+/* ================================= */
+/* VIDEO SECTION */
+/* ================================= */
+
+.video-section {
+  display: block;
+  width: 100%;
+  padding: 0 var(--content-padding);
+
+  margin-top: var(--video-margin-top);
+  margin-bottom: var(--video-margin-bottom);
+}
+
+/* VIDEO TITLE */
+
+.video-section .section-title {
+  margin-bottom: var(--video-title-bottom);
+}
+
+
+/* ================================= */
+/* VIDEO SECTION */
+/* ================================= */
+
+.video-section {
+  display: block;
+  width: 100%;
+  padding: 0 var(--content-padding);
+
+  margin-top: var(--video-margin-top);
+  margin-bottom: var(--video-margin-bottom);
+}
+
+/* VIDEO TITLE */
+
+.video-section .section-title {
+  margin-bottom: var(--video-title-bottom);
+}
+
+
+/* ================================= */
+/* VIDEO CONTENT LAYOUT */
+/* ================================= */
+
+.video-content {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+
+/* ================================= */
+/* VIDEO DESCRIPTION */
+/* ================================= */
+
+.video-description {
+  position: absolute;
+
+  top: 0;
+
+  right: calc(
+    50% + var(--video-width) / 2 + var(--video-description-gap)
+  );
+
+  width: var(--video-description-width);
+
+  padding:
+    var(--video-description-padding-y)
+    var(--video-description-padding-x);
+
+  box-sizing: border-box;
+
+  font-size: 11px;
+  line-height: 1.6;
+  color: #333;
+  background: transparent;
+}
+
+.video-description p {
+  margin: 0;
+}
+
+
+/* ================================= */
+/* VIDEO FRAME */
+/* ================================= */
+
+.video-frame {
+  position: relative;
+
+  width: var(--video-width);
+  aspect-ratio: 16 / 9;
+
+  margin: 0 auto;
+
+  background: #d8d8d8;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+}
+
+/* ================================= */
+/* STORY BOARD */
+/* ================================= */
+
+.storyboard-section {
+  width: 100%;
+  padding: 0 var(--content-padding);
+  margin-bottom: var(--storyboard-margin-bottom);
+}
+
+.storyboard-section > .section-title {
+  margin-bottom: calc(22px + var(--storyboard-title-extra-gap));
+}
+
+.storyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--story-gap);
+  row-gap: var(--story-gap);
+  align-items: start;
+}
+
+.storyboard-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+
+/* ================================= */
+/* MAIN CUT */
+/* ================================= */
+
+.maincut-section {
+  position: relative;
+  width: 100%;
+  padding: 0 var(--content-padding);
+  margin-bottom: var(--maincut-margin-bottom);
+}
+
+
+/* MAIN CUT TITLE */
+.maincut-section > .section-title {
+  position: relative;
+  margin: 0 0 22px;
+  padding-top: 15px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  border-top: none;
+}
+
+/* MAIN CUT ARROWS */
+.maincut-arrows {
+  position: absolute;
+  top: 15px;
+  left: calc(var(--content-padding) + 110px);
+  display: flex;
+  align-items: center;
+  gap: var(--maincut-arrow-gap);
+  z-index: 3;
+}
+
+.maincut-arrows .carousel-arrow {
+  position: static;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  background: transparent;
+  border: none;
+  font-size: var(--maincut-arrow-size);
+  cursor: pointer;
+}
+
+/* MAIN CUT IMAGE AREA */
+
+.maincut-carousel {
+  position: relative;
+  width: 100%;
+  margin-left: 0;
+  padding-top: 10px;
+  text-align: center;
+  overflow: visible;
+
+  transform: translate(
+    var(--maincut-offset-x),
+    var(--maincut-offset-y)
+  );
+}
+
+/* IMAGE FRAME */
+
+.maincut-carousel .carousel-track {
+  display: block;
+
+  width: var(--maincut-width);
+  max-width: 100%;
+
+  height: auto;
+  margin: 0 auto;
+
+  padding: var(--maincut-border);
+
+  box-sizing: border-box;
+  background: #d8d8d8;
+  overflow: hidden;
+}
+
+/* MAIN CUT IMAGE */
+
+.maincut-carousel .carousel-slide {
+  display: none;
+
+  position: static;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+.maincut-carousel .carousel-slide.active {
+  display: block;
+}
+
+
+
+/* ================================= */
+/* 11. CONCEPT / PLOT */
+/* ================================= */
+
+.concept-section {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.concept-section > .section-title {
+  padding-left: var(--content-padding);
+  padding-right: var(--content-padding);
+  border-top: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+.concept-layout {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: var(--concept-height);
+
+  padding: 0;
+  background: transparent;
+}
+
+
+/* CONCEPT / PLOT */
+
+.concept-carousel {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  z-index: 1;
+}
+
+.concept-image {
+  position: absolute;
+  inset: 0;
+
+  display: none;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.concept-image.active {
+  display: block;
+}
+
+.concept-info {
+  position: absolute;
+
+  top: 15px;
+  right: 30px;
+
+  width: var(--concept-panel-width);
+  height: calc(100% - 30px);
+
+  padding: 15px;
+
+  background: rgba(255, 255, 255, 0.7);
+  border: none;
+  border-radius: 0;
+
+  z-index: 2;
+}
+
+/* CONCEPT ARROWS */
+
+.concept-section {
+  position: relative;
+}
+
+.concept-arrows {
+  position: absolute;
+  top: 0;
+
+  left: calc(
+    var(--content-padding) + 110px + var(--concept-title-arrow-gap)
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--concept-arrow-gap);
+
+  transform: translateY(var(--concept-arrow-offset-y));
+}
+
+.concept-arrow {
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  font-size: var(--concept-arrow-size);
+  color: #000;
+
+  cursor: pointer;
+}
+
+/* DESCRIPTION */
+
+.concept-text {
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.5;
+
+}
+
+.concept-description {
+  display: none;
+  text-indent: 1em;
+  margin-bottom: 4em;
+}
+
+.concept-description p {
+  margin: 0 0 1.5em;
+  text-indent: 1.0em;
+}
+
+.concept-description.active {
+  display: block;
+}
+
+
+/* ================================= */
+/* 12. RESPONSIVE */
+/* ================================= */
+
+@media (max-width: 700px) {
+
+  :root {
+    --header-height: 125px;
+    --content-padding: 20px;
+    --credit-height: 280px;
+    --video-width: 85%;
+    --story-columns: 2;
+    --maincut-width: 100%;
+    --concept-panel-width: 125px;
+    --concept-height: 350px;
+  }
+
+  .site-title {
+    font-size: 25px;
+  }
+
+  .contact-area {
+    right: 90px;
+  }
+
+  .concept-text {
+    font-size: 10px;
+  }
+
+}
+
+/* ================================= */
+/* HEADER POPUP AREA */
+/* ================================= */
+
+.header-popup-area {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+
+/* ================================= */
+/* CONTACT */
+/* ================================= */
+
+.contact-area {
+  position: absolute;
+  top: var(--contact-top);
+  right: var(--contact-right);
+  pointer-events: auto;
+}
+
+.contact-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--contact-gap);
+
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.contact-dot {
+  flex-shrink: 0;
+  position: relative;
+  top: var(--contact-dot-y);
+
+  width: var(--contact-dot-size);
+  height: var(--contact-dot-size);
+  border-radius: 50%;
+  background: #d8d8d8;
+}
+
+.contact-label {
+  position: relative;
+  top: var(--contact-text-y);
+
+  font-size: var(--contact-font-size);
+  line-height: 1;
+  color: #222;
+}
+
+/* CONTACT POPUP */
+
+.contact-popup {
+  position: absolute;
+  top: calc(100% + var(--contact-popup-top));
+  left: var(--contact-popup-left);
+  width: var(--contact-popup-width);
+  padding: var(--contact-popup-padding);
+
+  display: none;
+  flex-direction: column;
+  gap: 0;
+
+  box-sizing: border-box;
+  background: #f1f1f1;
+  border-radius: 16px;
+  z-index: 1201;
+}
+
+.contact-popup.active {
+  display: flex;
+}
+
+.contact-popup a {
+  font-size: var(--contact-popup-font-size);
+  color: #222;
+  text-decoration: none;
+}
+
+/* 메일 주소와 인스타그램 주소 */
+.contact-popup a:nth-child(2),
+.contact-popup a:nth-child(4) {
+  font-size: var(--contact-detail-font-size);
+  margin-top: var(--contact-detail-gap);
+}
+
+/* 각 항목 사이 간격 */
+.contact-popup a:nth-child(2) {
+  margin-bottom: var(--contact-group-gap);
+}
+
+
+/* ================================= */
+/* MENU */
+/* ================================= */
+
+.menu-area {
+  position: absolute;
+  top: var(--menu-top);
+  right: var(--menu-right);
+  pointer-events: auto;
+}
+
+.menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-gap);
+
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.menu-dot {
+  flex-shrink: 0;
+  position: relative;
+  top: var(--menu-dot-y);
+
+  width: var(--menu-dot-size);
+  height: var(--menu-dot-size);
+  border-radius: 50%;
+  background: #d8d8d8;
+}
+
+.menu-label {
+  position: relative;
+  top: var(--menu-text-y);
+
+  font-size: var(--menu-font-size);
+  line-height: 1;
+  color: #222;
+}
+
+
+/* ================================= */
+/* MENU POPUP */
+/* ================================= */
+
+.menu-popup {
+  position: absolute;
+
+  /* Menu 글자 왼쪽에 맞춤 */
+  top: calc(100% + var(--menu-popup-top));
+  left: var(--menu-popup-left);
+  right: auto;
+
+  display: none;
+  flex-direction: column;
+  gap: var(--menu-popup-gap);
+
+  width: var(--menu-popup-width);
+  padding:
+  var(--menu-popup-padding-top)
+  var(--menu-popup-padding)
+  var(--menu-popup-padding);
+  box-sizing: border-box;
+
+  background: #f1f1f1;
+  border-radius: 18px;
+  z-index: 1201;
+}
+
+.menu-popup.active {
+  display: flex;
+}
+
+
+/* MAIN MENU TEXT */
+
+.menu-popup > a,
+.project-title {
+  display: block;
+  width: 100%;
+
+  font-family: Arial, sans-serif;
+  font-size: var(--menu-popup-font-size);
+  line-height: 1.2;
+  letter-spacing: 1px;
+
+  color: #222;
+  text-decoration: none;
+}
+
+
+/* ================================= */
+/* VIDEO PROJECT */
+/* ================================= */
+
+.project-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.project-title {
+  white-space: nowrap;
+}
+
+
+/* WHITE SUBMENU BOX */
+
+.project-submenu {
+  position: static;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--submenu-gap);
+
+  width: 100%;
+  padding: var(--submenu-padding);
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+}
+
+.project-submenu a {
+  display: block;
+  width: 100%;
+
+  font-family: Arial, sans-serif;
+  font-size: var(--submenu-font-size);
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+
+  color: #222;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+
+/* ================================= */
+/* FINAL FONT SIZE OVERRIDE */
+/* ================================= */
+
+/* CONTACT 글자 */
+.contact-trigger {
+  font-size: var(--contact-font-size) !important;
+}
+
+.contact-trigger span:last-child {
+  font-size: var(--contact-font-size) !important;
+}
+
+/* MENU 글자 */
+.menu-trigger {
+  font-size: var(--menu-font-size) !important;
+}
+
+.menu-trigger span:last-child {
+  font-size: var(--menu-font-size) !important;
+}
+
+/* 메뉴 상위 항목 */
+.menu-popup > a,
+.menu-popup .project-trigger {
+  font-size: var(--menu-popup-font-size) !important;
+}
+
+/* 메뉴 하위 항목 */
+.project-submenu a {
+  font-size: var(--submenu-font-size) !important;
+}
+
+
+/* ================================= */
+/* MAIN CUT - VIDEO SLIDES */
+/* ================================= */
+
+/* 기존 캐러셀 너비, 테두리, 중앙정렬 유지 */
+
+.maincut-carousel .carousel-slide {
+  display: none;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+}
+
+.maincut-carousel .carousel-slide.active {
+  display: block;
+}
+
+.maincut-carousel .carousel-slide iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+/* ================================= */
+/* CONCEPT - IMAGE ONLY */
+/* ================================= */
+
+.concept-layout {
+  width: 100%;
+  height: auto;
+  padding: 0;
+}
+
+.concept-carousel {
+  position: relative;
+  inset: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.concept-image {
+  position: static;
+  display: none;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.concept-image.active {
+  display: block;
+}
+
+/* ================================= */
+/* CONCEPT - FIXED SECTION HEIGHT */
+/* ================================= */
+
+.concept-layout {
+  width: 100%;
+  height: 450px; /* 구간 높이 조절 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.concept-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.concept-image {
+  position: static;
+  display: none;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.concept-image.active {
+  display: block;
+}
+
+/* STORYBOARD IMAGE CROP */
+
+.storyboard-grid img {
+  clip-path: inset(4px);
+}
